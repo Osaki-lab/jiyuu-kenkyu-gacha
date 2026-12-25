@@ -75,7 +75,7 @@ footer{text-align:center;font-size:.8rem;margin:24px 0 8px;opacity:.7}
 const T=[
 {t:"氷を早くとかすには？",q:"氷にかけるものでとける速さは変わる？",c:"かけるもの（塩・砂糖・何もなし）",s:"氷の大きさ・置く場所・室温",m:"全部とけるまでの時間（分）",g:"氷・塩・砂糖・皿・タイマー",l:"小"},
 {t:"息はどれくらい白くなる？",q:"外の気温で息の白さは変わる？",c:"息をはく時刻（朝・昼・夜）",s:"はき方・場所・背景の色",m:"気温と、白く見えた長さ（秒）",g:"温度計・黒い紙・タイマー",l:"小"},
-{t:"湯たんぽ長もち作戦",q:"何で包むとお湯は冷めにくい？",c:"包むもの（タオル・新聞・アルミ・なし）",s:"お湯の量・はじめの温度・置く場所",m:"30分ごとの温度",g:"ペットボトル・温度計・包むもの",l:"小"},
+{t:"湯たんぽ長もち作戦",w:"熱湯は使わない・大人といっしょに",q:"何で包むとお湯は冷めにくい？",c:"包むもの（タオル・新聞・アルミ・なし）",s:"お湯の量・はじめの温度・置く場所",m:"30分ごとの温度",g:"ペットボトル・温度計・包むもの",l:"小"},
 {t:"みかんの皮の汁の力",q:"みかんの皮の汁で風船は割れる？",c:"汁をつけるかどうか・つける量",s:"風船の大きさ・ふくらませ方",m:"割れるまでの時間・割れたかどうか",g:"みかん・風船・タイマー",l:"小"},
 {t:"霜柱の育ち方",q:"土の種類で霜柱の長さは変わる？",c:"土の種類（校庭の土・砂・黒土）",s:"置く場所・水の量・容器",m:"朝の霜柱の長さ（mm）",g:"カップ・3種類の土・定規",l:"小"},
 {t:"静電気パチパチ調べ",q:"どの組み合わせでこすると静電気が強い？",c:"こする物の組み合わせ",s:"こする回数・強さ・湿度",m:"ティッシュ片が何枚くっつくか",g:"下じき・ストロー・布・毛糸・紙片",l:"小"},
@@ -86,7 +86,7 @@ const T=[
 {t:"雪や霜の結晶観察",q:"気温で結晶の形は変わる？",c:"観察した日の気温",s:"黒い布で受ける・観察する道具",m:"形のスケッチと分類した数",g:"黒い布・ルーペ・温度計",l:"中"},
 {t:"凍るまでの時間くらべ",q:"水に溶かしたもので凍り方は変わる？",c:"溶かすもの（塩・砂糖・何もなし）と濃さ",s:"水の量・容器・冷凍庫の場所",m:"凍りはじめるまでの時間・温度",g:"製氷皿・塩・砂糖・温度計",l:"中"},
 {t:"振り子時計を作ろう",q:"何を変えると振り子の周期は変わる？",c:"ひもの長さ（またはおもりの重さ）",s:"変えない方（おもりの重さ、またはひもの長さ）・ふれはば・おもりの形",m:"10往復の時間（秒）",g:"ひも・おもり・タイマー（ポケット理科室くんでもOK）",l:"中"},
-{t:"保温ボトル性能テスト",q:"ボトルによって保温力はちがう？",c:"ボトルの種類",s:"お湯の量・はじめの温度・室温",m:"1時間ごとの温度と下がった量",g:"いろいろなボトル・温度計",l:"中"},
+{t:"保温ボトル性能テスト",w:"熱湯は使わない・大人といっしょに",q:"ボトルによって保温力はちがう？",c:"ボトルの種類",s:"お湯の量・はじめの温度・室温",m:"1時間ごとの温度と下がった量",g:"いろいろなボトル・温度計",l:"中"},
 {t:"10円玉ピカピカ実験",q:"何につけると10円玉はきれいになる？",c:"つける液（酢・レモン・ソース・水）",s:"つける時間・10円玉の汚れぐあい",m:"きれいさ（5段階）と写真",g:"10円玉・酢・レモン汁・ソース・カップ",l:"中"},
 {t:"音が伝わる素材くらべ",q:"糸電話の糸で聞こえ方は変わる？",c:"糸の種類（たこ糸・毛糸・針金）",s:"長さ・コップ・話す声の大きさ",m:"聞こえた言葉の数（10語中）",g:"紙コップ・いろいろな糸",l:"小"}
 ];
@@ -98,7 +98,9 @@ const dome=$("dome");
 COL.concat(COL).forEach((c,i)=>{const b=document.createElement("div");b.className="ball";b.style.setProperty("--c",c);b.style.left=(10+(i*37)%180)+"px";b.style.top=(60+(i*53)%110)+"px";dome.appendChild(b)});
 $("lv").onclick=e=>{if(!e.target.dataset.l)return;lv=e.target.dataset.l;[...$("lv").children].forEach(b=>b.classList.toggle("on",b===e.target))};
 function rarity(){let r=Math.random()*100;for(const [n,p] of RAR){if(r<p)return n;r-=p}return RAR[0][0]}
+function canLeave(){const a=$("yosou"),b=$("itsu");return !(a&&(a.value.trim()||b.value.trim()))||confirm("書いた予想と日程は消えます。よいですか？")}
 function spin(){
+  if(!canLeave())return;
   const pool=T.filter(x=>lv==="all"||x.l===lv);
   let x;do{x=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&cur&&x===cur.x);
   dome.classList.add("shake");const k=$("knob");k.classList.remove("turn");void k.offsetWidth;k.classList.add("turn");
@@ -110,6 +112,7 @@ function show(){
   $("out").innerHTML=`<div class="cap" style="--c:${c}"></div>
   <div class="card"><div class="rar">${r}・${x.l}学生むけ</div><h2>${x.t}</h2>
   <div class="q">？ ${x.q}</div>
+  ${x.w?`<div class="mini">⚠️ <b>${x.w}</b></div>`:""}
   <div class="vars"><div class="v c"><b>🔴 変える</b>${x.c}</div><div class="v s"><b>🔵 同じにする</b>${x.s}</div><div class="v m"><b>🟢 測る</b>${x.m}</div></div>
   <div class="mini">🧰 道具：${x.g}</div>
   <label>💭 予想（たぶんこうなる。なぜなら…）</label><textarea id="yosou"></textarea>
@@ -119,13 +122,16 @@ function show(){
 }
 function copy(){
   const x=cur.x;
-  const txt=`【自由研究の計画】${x.t}\n問い：${x.q}\n予想：${$("yosou").value}\n変える：${x.c}\n同じにする：${x.s}\n測る：${x.m}\n道具：${x.g}\nいつ：${$("itsu").value}\n`;
+  const txt=`【自由研究の計画】${x.t}\n問い：${x.q}\n予想：${$("yosou").value}\n変える：${x.c}\n同じにする：${x.s}\n測る：${x.m}\n道具：${x.g}\n${x.w?"注意："+x.w+"\n":""}いつ：${$("itsu").value}\n`;
   navigator.clipboard.writeText(txt).then(()=>toast("コピーしたよ！"),()=>toast("コピーできませんでした"));
 }
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1500)}
-function save(x){let h=JSON.parse(localStorage.getItem("gachaHist")||"[]");h=[x.t,...h.filter(v=>v!==x.t)].slice(0,5);localStorage.setItem("gachaHist",JSON.stringify(h));hist()}
-function hist(){const h=JSON.parse(localStorage.getItem("gachaHist")||"[]");$("hist").innerHTML=h.length?`<b>📜 これまで出たテーマ</b><ol>${h.map(v=>`<li>${v}</li>`).join("")}</ol>`:"";
-  $("hist").querySelectorAll("li").forEach(li=>li.onclick=()=>{const x=T.find(t=>t.t===li.textContent);if(x){cur={x,r:"📜 もう一度",c:COL[0]};show();window.scrollTo({top:$("out").offsetTop-10,behavior:"smooth"})}})}
+// 保存が使えない・こわれているときは、りれきなしで動かす
+let memo=[];
+function load(){try{const h=JSON.parse(localStorage.getItem("gachaHist")||"[]");return Array.isArray(h)?h.filter(v=>T.some(t=>t.t===v)):[]}catch(e){return memo}}
+function save(x){memo=[x.t,...load().filter(v=>v!==x.t)].slice(0,5);try{localStorage.setItem("gachaHist",JSON.stringify(memo))}catch(e){}hist()}
+function hist(){const h=load();$("hist").innerHTML=h.length?`<b>📜 これまで出たテーマ</b><ol>${h.map(v=>`<li>${v}</li>`).join("")}</ol>`:"";
+  $("hist").querySelectorAll("li").forEach(li=>li.onclick=()=>{const x=T.find(t=>t.t===li.textContent);if(x&&canLeave()){cur={x,r:"📜 もう一度",c:COL[0]};show();window.scrollTo({top:$("out").offsetTop-10,behavior:"smooth"})}})}
 $("go").onclick=spin;$("knob").onclick=spin;hist();
 </script>
 </body>
